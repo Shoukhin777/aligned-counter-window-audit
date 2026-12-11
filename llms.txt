@@ -1,0 +1,21 @@
+# Aligned Counter Window Audit
+
+> Calculate aggregate counter rates only for fully aligned, valid observation windows across multiple measurement lanes.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Strictly increasing timestamped byte counters per named lane and a maximum permitted interval duration in seconds.
+- Output: Common adjacent windows, per-lane byte deltas, aggregate bits per second, coverage gaps and excluded reset or stale windows.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Only exact adjacent endpoint matches across every lane qualify. No interpolation, counter wrap recovery, clock correction or live monitoring. Counters must measure distinct traffic over one shared clock.
